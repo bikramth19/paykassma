@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PayKassma Test</title>
+</head>
+<body>
+  <h2>PayKassma Gaming Test</h2>
+
+  <h3>Deposit</h3>
+  <input id="userId" placeholder="User ID" value="PLAYER_101" />
+  <input id="amount" placeholder="Amount" value="10" />
+  <button onclick="deposit()">Deposit</button>
+
+  <h3>Withdrawal</h3>
+  <input id="wallet" placeholder="Wallet / UPI" value="test@upi" />
+  <button onclick="withdraw()">Withdraw</button>
+
+  <script>
+    async function deposit() {
+      const res = await fetch("http://localhost:5000/api/deposit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: userId.value,
+          amount: amount.value
+        })
+      });
+      const data = await res.json();
+      if (data.payment_url) {
+        window.open(data.payment_url, "_blank");
+      }
+    }
+
+    async function withdraw() {
+      const res = await fetch("http://localhost:5000/api/withdrawal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: userId.value,
+          amount: amount.value,
+          wallet: wallet.value
+        })
+      });
+      alert(await res.text());
+    }
+  </script>
+</body>
+</html>
